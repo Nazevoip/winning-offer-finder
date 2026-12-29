@@ -1,29 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy policy: Winning Offer Finder</title><style>body{font:17px/1.6 system-ui,Arial,sans-serif;color:#141c5c;background:#fff;max-width:680px;margin:0 auto;padding:40px 20px 64px}h1{line-height:1.2;font-size:30px}h2{margin-top:32px;font-size:21px}code{background:#eef0fb;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}li{margin:8px 0}</style></head><body>
 <h1>Privacy policy: Winning Offer Finder (browser extension for Microsoft Edge)</h1>
-<p>Last updated: 28 December 2026</p>
-<p>Winning Offer Finder ranks ads on the public Meta Ad Library (facebook.com/ads/library). This page explains what the extension reads, what it stores and what it sends.</p>
+<p>Last updated: 29 December 2026</p>
+<p>Winning Offer Finder scores the ads on the public Meta Ad Library (facebook.com/ads/library) and shows the offers behind them. This page explains what the extension reads, what it stores and what it sends.</p>
+<h2>In short</h2>
+<ul>
+<li>It works only on the Ad Library pages.</li>
+<li>There is no account, no tracking, no advertising and no server of ours.</li>
+<li>X-rays, page checks and downloads happen only when you click.</li>
+</ul>
 <h2>What it reads</h2>
 <ul>
-<li><strong>Ad Library pages only.</strong> On <code>facebook.com/ads/library</code> the extension reads the ad data that the page itself loads: ad IDs, start and end dates, active status, advertiser page names, ad text and the link each ad points to. It does not run on any other Facebook page. It does not read your profile, messages, friends or ad account.</li>
-<li><strong>Sales pages, only when you ask (Pro).</strong> When you click "Check page", the extension downloads the public page the ad links to, without your cookies, to find the checkout link, product ID and prices shown. It needs the browser's permission for this, which you can turn on and off in the extension settings. Affiliate redirect links are never opened.</li>
+<li><strong>Ad Library pages.</strong> On <code>facebook.com/ads/library</code> the extension reads the ad data that the page itself loads: ad IDs, start and end dates, active status, advertiser page names, ad text, pictures and videos, and the link each ad points to. If you open "See ad details", it also reads the reach and audience that Meta shows there. It does not run on any other Facebook page. It does not read your profile, messages, friends or ad account.</li>
+<li><strong>More Ad Library pages, when you ask for an X-ray.</strong> When you click "X-ray" or "Refresh the numbers", your browser opens up to 3 results pages of the same Ad Library in the background for each offer, to read how many active ads it has. These are ordinary visits to facebook.com from your browser. Facebook receives them like any page you open there, with its own cookies, including your session if you are logged in. The extension does not read those cookies.</li>
+<li><strong>Sales pages, when you ask.</strong> When you click "Check page", the extension downloads the public page the ad links to, without your cookies, to find the checkout link, product ID and prices shown. When the page has no checkout link in its text, up to 3 of the page's own script files, from the same site, are downloaded too and searched as plain text. They are never run. This needs the browser's permission, which you can turn on and off in the extension settings. Affiliate redirect links are never opened.</li>
+<li><strong>Pictures and videos.</strong> The ones shown in the panel and the ones you download come straight from Facebook's file servers to your computer.</li>
 </ul>
 <h2>What it stores</h2>
-<p>Everything stays in your browser, in the browser's extension storage:</p>
+<p>Everything stays in your browser, in the extension's own storage:</p>
 <ul>
-<li>your settings (language, the "read sales pages" switch);</li>
-<li>offers you save;</li>
-<li>your Pro license key, with the date it was last checked and a masked purchase email (for example <code>jo•••@example.com</code>).</li>
+<li>your language setting;</li>
+<li>the offers you save, with your notes and tags and a small copy of the ad picture;</li>
+<li>the results of your X-rays (ad counts, names of the advertiser pages and dates), to show whether an offer is growing;</li>
+<li>how many free checks you used today, and whether you have already opened the panel once;</li>
+<li>your Pro license key, with the date it was last checked, how many times it was activated and a masked purchase email (for example <code>jo•••@example.com</code>).</li>
 </ul>
-<p>Sales-page results are kept for up to 6 hours in temporary session storage and then removed.</p>
+<p>Sales-page results stay in temporary session storage. They are reused for up to 6 hours and erased when the browser closes.</p>
+<p>The "Backup" button saves a file on your computer with your saved offers, notes, tags and ad counts. Your license key is not in it, and the extension does not send that file anywhere.</p>
 <h2>What it sends</h2>
 <ul>
-<li><strong>Gumroad:</strong> your license key, to <code>api.gumroad.com</code>, to check that the key is valid. This happens when you activate it and about every 3 days afterwards (every hour while a key is not working, so a renewed subscription is picked up).</li>
-<li><strong>Sales pages:</strong> a normal web request to the page you asked to check, without cookies.</li>
+<li><strong>Facebook:</strong> the visits to Ad Library pages described above, when you ask for an X-ray.</li>
+<li><strong>Sales pages:</strong> a normal web request to the page you asked to check (and to its own script files, as described above), without cookies.</li>
+<li><strong>Gumroad:</strong> your license key, to <code>api.gumroad.com</code>, to check that it is valid. This happens when you activate it and about every 3 days afterwards (every hour while a key is not working, so a renewed subscription is picked up).</li>
 </ul>
-<p>Nothing else leaves your browser. There are no analytics, no tracking and no ads. The extension has no server of its own and the developer receives none of your data.</p>
+<p>Nothing else leaves your browser. The extension has no server of its own, so the developer does not receive what you search, see or save. If you buy Pro, Gumroad processes the payment and gives the seller your purchase email, as in any purchase there.</p>
 <h2>Removing your data</h2>
-<p>Remove the license key in the extension settings, or uninstall the extension. The browser then deletes everything the extension stored.</p>
+<p>Remove saved offers in the panel and the license key in the settings, or uninstall the extension. When you uninstall it, the browser deletes everything the extension stored.</p>
 <h2>Contact</h2>
 <p>Questions: through the support contact on the store listing.</p>
 </body></html>
