@@ -1,1 +1,269 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Winning Offer Finder</title><meta http-equiv="refresh" content="0; url=privacy.html"></head><body><a href="privacy.html">Privacy policy</a></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winning Offer Finder: Meta Ad Library extension that scores ads</title><meta name="description" content="Browser extension for Microsoft Edge. It scores the Facebook and Instagram ads in Meta’s Ad Library from 0 to 100 and shows how big each offer is."><meta name="theme-color" content="#2438b4">
+<link rel="canonical" href="https://nazevoip.github.io/winning-offer-finder/"><link rel="alternate" hreflang="en" href="https://nazevoip.github.io/winning-offer-finder/"><link rel="alternate" hreflang="pt-BR" href="https://nazevoip.github.io/winning-offer-finder/pt/"><link rel="alternate" hreflang="es" href="https://nazevoip.github.io/winning-offer-finder/es/"><link rel="alternate" hreflang="x-default" href="https://nazevoip.github.io/winning-offer-finder/">
+<meta property="og:type" content="website"><meta property="og:title" content="A score for every ad in Meta’s free Ad Library"><meta property="og:site_name" content="Winning Offer Finder"><meta property="og:description" content="Browser extension for Microsoft Edge. It scores the Facebook and Instagram ads in Meta’s Ad Library from 0 to 100 and shows how big each offer is."><meta property="og:url" content="https://nazevoip.github.io/winning-offer-finder/"><meta property="og:image" content="https://nazevoip.github.io/winning-offer-finder/img/og-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--ink:#141c5c;--blue:#2438b4;--mark:#e6fb3c;--sky:#b7c1f0;--lilac:#cdd5f8;--mist:#eef0fb;--soft:#4b5385;--q1:#b3bef2;--q2:#7384dd;--q3:#3247c4;--q4:#141c5c;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:450 18px/1.55 Archivo,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1,h2{font-weight:800;font-stretch:113%;letter-spacing:-.026em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(32px,4.3vw,56px)}
+h3{font-weight:750;font-stretch:108%;font-size:25px;line-height:1.15;letter-spacing:-.012em}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+[id]{scroll-margin-top:28px}
+.w{width:min(1200px,100% - 80px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.env :focus-visible,.plans :focus-visible{outline-color:var(--mark)}
+
+/* the envelope */
+.env{position:relative;margin:14px;border-radius:26px;background:var(--blue);color:#fff;overflow:hidden;padding-bottom:40px}
+.env>*{position:relative}
+.waves{position:absolute!important;inset:0;width:100%;height:100%;opacity:.3;pointer-events:none}
+.env .waves{-webkit-mask-image:radial-gradient(120% 760px at 100% 0,#000 22%,transparent 72%);mask-image:radial-gradient(120% 760px at 100% 0,#000 22%,transparent 72%)}
+.bar{display:flex;align-items:center;gap:14px 34px;padding:22px 0;font-size:16px;font-weight:550}
+.bar a{text-decoration:none;white-space:nowrap}
+.bar a:hover{text-decoration:underline}
+.logo{display:flex;align-items:center;gap:12px;font-weight:750;font-stretch:106%;font-size:18px;margin-right:auto}
+.bar nav{display:flex;gap:28px}
+.langs{display:flex;gap:4px;background:rgba(13,20,84,.42);border-radius:10px;padding:4px}
+.langs a{padding:5px 11px 6px;border-radius:7px;font-size:15px}
+.langs a[aria-current]{background:#fff;color:var(--ink)}
+.top{--z:clamp(150px,18.5vw,244px);container-type:inline-size;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start;padding-top:44px}
+h1{font-size:min(92px,calc((100cqw - var(--z)*1.474 - 28px)/var(--hw)));line-height:.97;letter-spacing:-.032em}
+.lead{max-width:35em;margin-top:26px;font-size:clamp(18px,1.55vw,21px);line-height:1.5;color:#e4e8fc}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px}
+.btn{display:inline-block;background:var(--mark);color:var(--ink);font-weight:750;font-stretch:104%;font-size:19px;line-height:1.2;text-decoration:none;border-radius:13px;padding:17px 26px 18px;transition:translate .15s,background-color .15s}
+.btn:hover{background:#f1ff6b}
+.btn:active{translate:0 2px}
+.btn.small{font-size:17px;padding:13px 20px 14px;border-radius:11px}
+.hint{max-width:27em;font-size:16px;line-height:1.42;color:var(--lilac)}
+
+/* stamp and postmark */
+.seal{position:relative;flex:none;width:calc(var(--z)*1.474);height:calc(var(--z)*.94)}
+.seal>.hit,.seal>.stamp{position:absolute;left:calc(var(--z)*.474);top:0;width:var(--z);height:calc(var(--z)*.84)}
+.seal>.hit{opacity:.62}
+.stamp{--r:calc(var(--z)/27);--c:var(--mark);display:grid;place-items:center;transform:rotate(7deg);color:var(--ink);font-weight:800;font-stretch:112%;letter-spacing:-.03em;font-size:calc(var(--z)*.43);line-height:1;
+  background:radial-gradient(var(--r),#0000 94%,var(--c)) round calc(var(--r)*-1.5) calc(var(--r)*-1.5)/calc(var(--r)*3) calc(var(--r)*3),linear-gradient(var(--c) 0 0) no-repeat 50%/calc(100% - var(--r)*3) calc(100% - var(--r)*3)}
+.stamp b{position:relative;z-index:1;font-weight:inherit;-webkit-text-stroke:calc(var(--z)*.042) var(--c);paint-order:stroke fill}
+.clip{position:absolute;inset:calc(var(--z)/40);overflow:hidden}
+.clip .hit{position:absolute;inset:calc(var(--z)/-40);transform:rotate(-7deg)}
+.ring{position:absolute;left:calc(var(--z)*-.474);top:calc(var(--z)*.207);width:calc(var(--z)*.707);height:calc(var(--z)*.707);overflow:visible;transform:rotate(-14deg)}
+.s-promising{--c:var(--blue);color:#fff}.s-testing{--c:var(--sky)}.s-weak{--c:#dfe3f3}
+.s-promising .ring [stroke]{stroke:#fff}.s-promising .ring text{fill:#fff}
+#hs{margin-top:4px}
+#hs .hit{transform-origin:-12% 66%}
+@media(prefers-reduced-motion:no-preference){
+  #hs .stamp{animation:put .55s cubic-bezier(.2,.9,.25,1) both}
+  #hs .hit{animation:hit .34s cubic-bezier(.3,0,.2,1) .62s both}
+  @keyframes put{from{translate:46px -30px;opacity:0}}
+  @keyframes hit{from{scale:1.5;opacity:0}}
+}
+
+/* the window of the envelope: the extension itself */
+.window{margin-top:46px;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 0 0 7px rgba(13,20,84,.34)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 16px 14px 22px;font-size:16.5px;line-height:1.4}
+.ctrl p{flex:1 1 380px}
+.ctrl b{font-weight:750}
+.plan{display:flex;background:var(--mist);border-radius:11px;padding:4px}
+.ctrl button{font:600 16px/1.2 Archivo,"Segoe UI",sans-serif;color:var(--ink);background:none;border:0;border-radius:8px;padding:10px 15px 11px;cursor:pointer}
+.plan button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctrl .again{box-shadow:inset 0 0 0 1.5px #c5ccef;border-radius:11px;padding:13px 16px 14px}
+.ctrl button:not([aria-pressed=true]):hover{background:#dfe4f9}
+.ctrl :focus-visible{outline-color:var(--blue)}
+iframe{display:block;width:100%;height:min(760px,86vh);min-height:600px;border:0;border-top:1px solid #dfe3f3;background:#eceef3}
+
+/* one record per offer, torn along the perforation */
+.learn{padding:118px 0 0}
+.sheet{margin-top:40px}
+.sheet img{width:100%;border-radius:18px;box-shadow:0 0 0 1px #d5dbf4,0 34px 70px -34px rgba(20,28,92,.5)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:46px}
+.facts>div{padding:2px 26px 4px;border-left:3px dotted var(--sky)}
+.facts>div:first-child{padding-left:0;border:0}.facts>div:last-child{padding-right:0}
+.facts h3{font-size:22px}
+.facts p{margin-top:10px;color:var(--soft);font-size:16.5px;line-height:1.5}
+.pane{display:none}
+
+/* the score */
+.score{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px 72px;margin-top:70px;padding:64px 64px 58px;background:var(--mist);border-radius:26px}
+.score h2+p{margin-top:16px}
+.ctls{margin-top:34px;display:grid;gap:26px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-weight:600}
+.ctl output{font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
+.ctl input{grid-column:1/-1;width:100%;height:30px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
+.ctl input::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--blue) calc(14px + (100% - 28px)*var(--p,0)),#cfd6f5 0)}
+.ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fff;border:7px solid var(--blue);box-shadow:0 2px 6px rgba(20,28,92,.3)}
+.ctl input::-moz-range-track{height:10px;border-radius:6px;background:#cfd6f5}
+.ctl input::-moz-range-progress{height:10px;border-radius:6px;background:var(--blue)}
+.ctl input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--blue)}
+.out{align-self:center;display:grid;justify-items:center;gap:22px;text-align:center}
+.big .seal{--z:min(250px,46vw)}
+.verdict{max-width:17em;color:var(--soft);font-size:16.5px;line-height:1.45}
+.verdict b{display:block;color:var(--ink);font-weight:800;font-stretch:112%;font-size:31px;line-height:1.15;letter-spacing:-.015em}
+.how{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px 72px;border-top:3px dotted var(--sky);padding-top:26px;color:var(--soft);font-size:17px}
+
+/* how old the active ads are */
+.age{padding:112px 0 0}
+.age>p{max-width:42em;margin-top:18px}
+.ages{display:flex;gap:2px;height:92px;margin-top:40px}
+.ages i{position:relative;flex:0 1 0;min-width:0;background:var(--q1);color:var(--ink);font:800 clamp(17px,2.4vw,28px)/92px Archivo,sans-serif;font-stretch:112%;padding-left:14px}
+.ages i:first-child{border-radius:6px 0 0 6px}.ages i:last-child{border-radius:0 6px 6px 0}
+.q1{background:var(--q1)!important}.q2{background:var(--q2)!important}.q3{background:var(--q3)!important}.q4{background:var(--q4)!important}
+.ages .q3,.ages .q4{color:#fff}
+.brace{display:flex;margin-top:12px;font-size:17px;font-weight:650;gap:2px}
+.brace span{border-top:3px solid var(--ink);padding:9px 14px 0 0;line-height:1.35}
+.key{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:24px;list-style:none;font-size:16px;color:var(--soft)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+.key b{color:var(--ink);font-weight:750}
+.data{margin-top:26px;font-size:16px}
+.data summary{width:max-content;font-weight:650;font-size:17px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.tw{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 14px 9px 0;text-align:right;border-bottom:1px solid #dfe3f3;white-space:nowrap}
+th:first-child{text-align:left;font-weight:550}
+thead th{font-weight:650;color:var(--soft);vertical-align:bottom;white-space:normal}
+.data p{margin-top:14px;color:var(--soft)}
+
+/* plans */
+.plans{position:relative;margin:118px 14px 0;border-radius:26px;background:var(--blue);color:#fff;overflow:hidden;padding:84px 0 88px}
+.plans>.w{position:relative}
+.plans .waves{-webkit-mask-image:linear-gradient(180deg,#000,transparent 34%);mask-image:linear-gradient(180deg,#000,transparent 34%)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px 64px;margin-top:58px}
+.two>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:start}
+.two .stamp{--z:142px;width:var(--z);height:calc(var(--z)*1.14);transform:rotate(-4deg);font-size:76px}
+.two .p9 .stamp{transform:rotate(3deg)}
+.p0 .stamp{--c:#fff}
+.stamp small{display:block;font-size:19px;font-weight:750;letter-spacing:0;margin-bottom:5px}
+.stamp b{text-align:center}
+.two h3{font-size:31px;font-weight:800;font-stretch:112%}
+.two h3 span{font-size:18px;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--lilac)}
+.two ul{list-style:none;margin-top:16px;display:grid;gap:11px;line-height:1.42}
+.two li{padding-left:28px;position:relative}
+.two li:before{content:"";position:absolute;left:0;top:.28em;width:16px;height:9px;border:solid var(--mark);border-width:0 0 3px 3px;transform:rotate(-45deg) scale(.86)}
+.act{margin-top:26px}
+.note{margin-top:14px;font-size:16px;line-height:1.42;color:var(--lilac)}
+
+/* questions */
+.ask{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:30px 56px;padding:112px 0}
+.ask details{border-top:3px dotted var(--sky)}
+.ask details:last-child{border-bottom:3px dotted var(--sky)}
+.ask summary{display:flex;justify-content:space-between;gap:20px;padding:20px 2px 21px;font-weight:700;font-stretch:104%;font-size:20px;line-height:1.3;cursor:pointer;list-style:none}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary:after{content:"";flex:none;width:11px;height:11px;margin:5px 6px 0 0;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .16s}
+.ask details[open] summary:after{transform:translateY(5px) rotate(225deg)}
+.ask details p{max-width:41em;padding:0 0 24px 2px;color:var(--soft)}
+.ask details a{color:var(--blue);font-weight:600}
+
+.end{background:var(--mark);padding:86px 0 90px}
+.end h2{max-width:15em;font-size:clamp(34px,5.3vw,70px)}
+.end .btn{background:var(--ink);color:#fff}
+.end .btn:hover{background:var(--blue)}
+.end .hint{color:var(--ink)}
+footer{background:var(--ink);color:var(--lilac);font-size:16px;padding:34px 0 38px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
+footer p{max-width:38em}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer :focus-visible{outline-color:var(--mark)}
+
+@media(max-width:1020px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}
+  .facts>div:nth-child(3){padding-left:0;border:0}.facts>div:nth-child(2){padding-right:0}
+  .two{grid-template-columns:1fr}
+  .score{padding:46px 40px 44px;gap:30px 40px}
+  .how{gap:14px 40px}
+  .big .seal{--z:min(200px,19vw)}
+}
+@media(max-width:900px){.bar nav{display:none}}
+@media(max-width:820px){
+  body{font-size:17px}
+  .w{width:min(100% - 40px,640px)}
+  .env,.plans{margin-inline:8px;border-radius:20px}
+  .env{margin-top:8px;padding-bottom:20px}
+  .bar{flex-wrap:wrap;padding:16px 0}
+  .top{--z:136px;position:relative;grid-template-columns:1fr;padding-top:18px;gap:0}
+  .top .seal{justify-self:end;order:-1;margin:0 0 6px}
+  .lead{margin-top:20px}
+  .btn{font-size:18px;padding:16px 22px 17px}
+  .window{width:calc(100% - 16px);margin-top:36px;border-radius:14px}
+  .ctrl{padding:16px}
+  .ctrl p{flex-basis:100%}
+  .again{margin-left:auto}
+  iframe{height:min(680px,88vh);min-height:560px}
+  .learn{padding-top:84px}
+  h1{font-size:clamp(38px,11.4vw,68px);text-wrap:balance}
+  h1 br{display:none}
+  .sheet{display:none}
+  .facts{display:block;margin-top:30px}
+  .facts>div:nth-child(n){padding:32px 0;border:0;border-top:3px dotted var(--sky)}
+  .facts h3{font-size:25px}.facts p{font-size:17px}
+  .pane{display:block;margin-top:22px;padding:18px;border-radius:14px;box-shadow:0 0 0 1px #d5dbf4,0 18px 40px -20px rgba(20,28,92,.4);overflow:hidden}
+  .pane.criativos{padding-right:0}
+  .pane.salvas{background:#f7f8fe}
+  .score{grid-template-columns:1fr;width:calc(100% - 16px);max-width:none;padding:44px 20px 38px;border-radius:20px;margin-top:40px}
+  .out{order:0}
+  .big .seal{--z:min(250px,46vw)}
+  .how{grid-template-columns:1fr}
+  .age{padding-top:84px}
+  .ages{height:74px}.ages i{line-height:74px;padding-left:9px}
+  .key{display:grid;gap:9px}
+  .plans{margin-top:84px;padding:60px 0 62px}
+  .two>div{grid-template-columns:1fr;gap:24px}
+  .ask{grid-template-columns:1fr;padding:84px 0}
+  .end{padding:64px 0 68px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:340px){.btn,.btn.small{font-size:15.5px;padding:15px 12px 16px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Winning Offer Finder", "applicationCategory": "BrowserApplication", "operatingSystem": "Microsoft Edge on Windows, macOS and Linux", "description": "Browser extension for Microsoft Edge. It scores the Facebook and Instagram ads in Meta’s Ad Library from 0 to 100 and shows how big each offer is.", "url": "https://nazevoip.github.io/winning-offer-finder/", "inLanguage": ["en", "pt-BR", "es"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro, per month", "price": "9", "priceCurrency": "USD", "url": "https://indiospark.gumroad.com/l/winning-offer-finder"}], "downloadUrl": "https://microsoftedge.microsoft.com/addons/detail/ifpmlfjelomgeepjbgfidfkiecmpanch"}</script></head>
+<body>
+<div class="env"><svg class="waves" aria-hidden="true"><defs><pattern id="wa" width="54.4" height="34" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="2.1"><path d="M0 17C13.600 0 13.600 0 27.200 17S40.800 34 54.400 17"/><path d="M0 17C13.600 34 13.600 34 27.200 17S40.800 0 54.400 17"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#wa)"/></svg>
+<header class="w bar"><a class="logo" href="./"><img src="img/icon.png" width="40" height="40" alt="">Winning Offer Finder</a><nav><a href="#score">The score</a><a href="#plans">Plans</a><a href="#questions">Questions</a></nav><div class="langs"><a href="./" hreflang="en" lang="en" aria-current="page">English</a><a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="es/" hreflang="es" lang="es">Español</a></div></header>
+<main><section class="w top"><div><h1 style="--hw:9.3">Find the offers <br>that keep running</h1><p class="lead">Winning Offer Finder puts a score from 0 to 100 on every ad in Meta’s free Ad Library. Ads that lead to the same sales page become one offer, and you see how old it is and how big it is.</p><div class="cta"><a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/ifpmlfjelomgeepjbgfidfkiecmpanch" data-cta>Add to Edge, it’s free</a><p class="hint" data-hint>The free plan has no time limit and no account.</p></div></div><div class="seal" id="hs"><div class="hit"><svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4"><circle r="92"/><circle r="60" stroke-width="3"/><path d="M96 -39c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 -13c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 13c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 39c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/></g><defs><path id="hso" d="M0 69A69 69 0 1 1 .1 69"/></defs><text font-weight="700" font-size="19" fill="#fff" textLength="418"><textPath href="#hso" startOffset="2">RUNNING 213 DAYS  ·  412 ADS  ·  </textPath></text><path d="M-26 2l17 17L28-19" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stamp"><b>96</b><div class="clip"><div class="hit"><svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#141c5c" stroke-width="4"><circle r="92"/><circle r="60" stroke-width="3"/><path d="M96 -39c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 -13c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 13c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 39c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/></g><defs><path id="hsi" d="M0 69A69 69 0 1 1 .1 69"/></defs><text font-weight="700" font-size="19" fill="#141c5c" textLength="418"><textPath href="#hsi" startOffset="2">RUNNING 213 DAYS  ·  412 ADS  ·  </textPath></text><path d="M-26 2l17 17L28-19" fill="none" stroke="#141c5c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></div></section>
+<section class="w window" id="demo"><div class="ctrl"><p><b>Try it here.</b> This is the extension itself, running on made-up ads. Start with “Run the X-ray”.</p><div class="plan" role="group"><button type="button" aria-pressed="true" data-pro="0">Free plan</button><button type="button" aria-pressed="false" data-pro="1">Pro</button></div><button type="button" class="again">Start over</button></div>
+<iframe src="demo/index.html?l=en&amp;active_status=active&amp;ad_type=all&amp;country=US&amp;q=online+course&amp;search_type=keyword_unordered&amp;media_type=all" title="Live demo of the extension on made-up ads"></iframe></section></main></div>
+<section class="learn"><div class="w"><h2>What you learn about each offer</h2><div class="sheet"><img src="img/cheia-en.webp" width="2000" height="1246" alt="Full view of one offer in the extension: score 96, its ads, the X-ray with 412 active ads, the sales page and the ad text. All made up." loading="lazy"></div><div class="facts"><div><h3>How big it is</h3><p>The X-ray counts the active ads that lead to the offer, from every advertiser. You see how many are from this week and how many have passed 30 days.</p><div class="pane raiox"><img src="img/raiox-en.webp" width="1000" height="588" alt="How big it is" loading="lazy"></div></div><div><h3>Where it sells</h3><p>Checkout platform, product code, prices and video player, read from the sales page when you ask. It knows 48 checkout platforms.</p><div class="pane pagina"><img src="img/pagina-en.webp" width="1000" height="330" alt="Where it sells" loading="lazy"></div></div><div><h3>What the ads look like</h3><p>Every video and image of the offer side by side, with the days each one has been running. Download one or copy its text in a click.</p><div class="pane criativos"><img src="img/criativos-en.webp" width="1500" height="558" alt="What the ads look like" loading="lazy"></div></div><div><h3>Whether it grows</h3><p>Save an offer with notes and tags. Each time you count its ads again, the line gets a new point.</p><div class="pane salvas"><img src="img/salvas-en.webp" width="1000" height="495" alt="Whether it grows" loading="lazy"></div></div></div></div></section>
+<section class="w score" id="score"><div><h2>Where the number comes from</h2><p>Move the controls. The page uses the same formula as the extension.</p><div class="ctls"><label class="ctl" for="r0"><span>Days running</span><output for="r0">45</output><input type="range" id="r0" min="1" max="120" value="45" style="--tick:0.2437" class="tick"></label><label class="ctl" for="r1"><span>Active ads</span><output for="r1">12</output><input type="range" id="r1" min="1" max="40" value="12"></label><label class="ctl" for="r2"><span>Advertisers</span><output for="r2">2</output><input type="range" id="r2" min="1" max="8" value="2"></label><label class="ctl" for="r3"><span>New ads in the last 7 days</span><output for="r3">2</output><input type="range" id="r3" min="0" max="10" value="2"></label></div></div><div class="out"><div class="big"><div class="seal" id="cs"><div class="hit"><svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#2438b4" stroke-width="4"><circle r="92"/><circle r="60" stroke-width="3"/><path d="M96 -39c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 -13c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 13c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 39c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/></g><defs><path id="cso" d="M0 69A69 69 0 1 1 .1 69"/></defs><text font-weight="700" font-size="19" fill="#2438b4" textLength="418"><textPath href="#cso" startOffset="2">RUNNING 45 DAYS  ·  12 ADS  ·  </textPath></text><path d="M-26 2l17 17L28-19" fill="none" stroke="#2438b4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stamp"><b>79</b><div class="clip"><div class="hit"><svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#141c5c" stroke-width="4"><circle r="92"/><circle r="60" stroke-width="3"/><path d="M96 -39c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 -13c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 13c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/><path d="M96 39c22-16 44-16 66 0s44 16 66 0 44-16 66 0"/></g><defs><path id="csi" d="M0 69A69 69 0 1 1 .1 69"/></defs><text font-weight="700" font-size="19" fill="#141c5c" textLength="418"><textPath href="#csi" startOffset="2">RUNNING 45 DAYS  ·  12 ADS  ·  </textPath></text><path d="M-26 2l17 17L28-19" fill="none" stroke="#141c5c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></div></div><p class="verdict" role="status"><b id="vd">Validated</b>Validated needs 70 points or more and at least 30 days running.</p></div><div class="how"><p>Time counts for 35 points, the number of ads for 30, the number of advertisers for 15 and new ads for 10. Reach adds up to 10 more when Meta publishes it, and the total is put on a scale of 100.</p><p>It is an estimate from public data. Meta does not publish sales.</p></div></section>
+<section class="w age"><h2>Most active ads are less than a month old</h2><p>On December 29, 2026, 23 searches in the United States returned 97,235 active ads. Only 36% had been running for 30 days or more, and 15% for 90 days or more. Few ads last that long, so time has the most weight in the score.</p><div class="ages" role="img" aria-label="less than 7 days: 35%; 7 to 29 days: 29%; 30 to 89 days: 20%; 90 days or more: 15%"><i class="q1" style="flex-grow:33973">35%</i><i class="q2" style="flex-grow:28675">29%</i><i class="q3" style="flex-grow:19578">20%</i><i class="q4" style="flex-grow:15009">15%</i></div><div class="brace" aria-hidden="true"><span style="flex:62648 1 0">64% less than a month old</span><span style="flex:34587 1 0">36% passed 30 days</span></div><ul class="key"><li><i class="q1"></i>less than 7 days <b>(33,973)</b></li><li><i class="q2"></i>7 to 29 days <b>(28,675)</b></li><li><i class="q3"></i>30 to 89 days <b>(19,578)</b></li><li><i class="q4"></i>90 days or more <b>(15,009)</b></li></ul>
+<details class="data"><summary>See the 23 searches</summary><div class="tw"><table><thead><tr><th scope="col">Search</th><th scope="col">Active ads</th><th scope="col">30 days or more</th><th scope="col">90 days or more</th></tr></thead><tbody><tr><th scope="row">coloring book</th><td>8,801</td><td>52%</td><td>43%</td></tr><tr><th scope="row">knitting pattern</th><td>805</td><td>47%</td><td>3%</td></tr><tr><th scope="row">real estate investing</th><td>2,467</td><td>44%</td><td>18%</td></tr><tr><th scope="row">handmade jewelry</th><td>927</td><td>42%</td><td>15%</td></tr><tr><th scope="row">sleep supplement</th><td>700</td><td>41%</td><td>13%</td></tr><tr><th scope="row">dog training</th><td>7,320</td><td>39%</td><td>15%</td></tr><tr><th scope="row">phone case</th><td>14,263</td><td>38%</td><td>18%</td></tr><tr><th scope="row">print on demand</th><td>1,107</td><td>38%</td><td>15%</td></tr><tr><th scope="row">online course</th><td>6,395</td><td>37%</td><td>16%</td></tr><tr><th scope="row">protein powder</th><td>7,732</td><td>36%</td><td>15%</td></tr><tr><th scope="row">posture corrector</th><td>805</td><td>35%</td><td>23%</td></tr><tr><th scope="row">free webinar</th><td>5,515</td><td>34%</td><td>14%</td></tr><tr><th scope="row">yoga class</th><td>2,403</td><td>34%</td><td>11%</td></tr><tr><th scope="row">sourdough</th><td>5,627</td><td>33%</td><td>11%</td></tr><tr><th scope="row">watercolor</th><td>9,137</td><td>31%</td><td>10%</td></tr><tr><th scope="row">meal plan</th><td>10,311</td><td>31%</td><td>12%</td></tr><tr><th scope="row">home workout</th><td>2,314</td><td>31%</td><td>9%</td></tr><tr><th scope="row">budget planner</th><td>390</td><td>30%</td><td>11%</td></tr><tr><th scope="row">learn spanish</th><td>1,311</td><td>30%</td><td>7%</td></tr><tr><th scope="row">gift for dad</th><td>6,261</td><td>23%</td><td>2%</td></tr><tr><th scope="row">guitar lessons</th><td>567</td><td>21%</td><td>11%</td></tr><tr><th scope="row">digital planner</th><td>591</td><td>17%</td><td>6%</td></tr><tr><th scope="row">crochet pattern</th><td>1,486</td><td>17%</td><td>5%</td></tr></tbody></table></div><p>Exact phrase, all ad types, country United States. An ad can show up in more than one search. Percentages are rounded. <a href="data/ad-age-2026-12-29.csv" download>Download the numbers (CSV)</a></p></details></section>
+<section class="plans" id="plans"><svg class="waves" aria-hidden="true"><defs><pattern id="wp" width="54.4" height="34" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="2.1"><path d="M0 17C13.600 0 13.600 0 27.200 17S40.800 34 54.400 17"/><path d="M0 17C13.600 34 13.600 34 27.200 17S40.800 0 54.400 17"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#wp)"/></svg><div class="w"><h2>Start free. Pro costs US$9 a month.</h2><div class="two"><div class="p0"><div class="stamp"><b><small>US$</small>0</b></div><div><h3>Free</h3><ul><li>A score on every ad, downloads, filters and ready searches</li><li>The top 5 offers of each search</li><li>2 X-rays or page checks a day</li><li>5 saved offers, with notes and tags</li></ul><p class="act"><a class="btn small" href="https://microsoftedge.microsoft.com/addons/detail/ifpmlfjelomgeepjbgfidfkiecmpanch" data-cta>Add to Edge, it’s free</a></p></div></div><div class="p9"><div class="stamp"><b><small>US$</small>9</b></div><div><h3>Pro <span>a month</span></h3><ul><li>Every offer in the list</li><li>X-rays and page checks with no daily limit, 10 offers or 20 pages per click</li><li>All the videos and images of an offer in one ZIP, up to 40 files</li><li>Saved offers with no limit, counted again in one click</li><li>The whole list in CSV</li></ul><p class="act"><a class="btn small" href="https://indiospark.gumroad.com/l/winning-offer-finder">Get Pro on Gumroad</a></p><p class="note">Monthly. Cancel anytime. You paste the license key in the extension.</p></div></div></div></div></section>
+<section class="w ask" id="questions"><h2>Questions</h2><div><details open><summary>Does it work in Chrome?</summary><p>Not for now. It is made for Microsoft Edge on a computer. Edge comes with Windows, and the Ad Library opens there without a login.</p></details><details><summary>Does it show how much an offer sells?</summary><p>No. Meta does not publish sales, so nobody outside the company knows. The score shows who keeps paying for the same ads, how many there are and for how long.</p></details><details><summary>Do I need a Facebook account?</summary><p>No. The Ad Library is public. The extension has no account either.</p></details><details><summary>Does it touch my Facebook account?</summary><p>It never clicks or types for you, and it runs only on the Ad Library. When you ask for an X-ray, your browser opens up to 3 results pages of the same library in the background, like any page you open there.</p></details><details><summary>What does it send, and to whom?</summary><p>There is no server of ours. Your saved offers stay in your browser. To check a sales page it asks for your permission first. The <a href="privacy.html">privacy policy</a> has the details.</p></details><details><summary>Can I copy the ads I find?</summary><p>The ads belong to their advertisers. Use them to learn which angle, format and price keep running, then make your own.</p></details><details><summary>I need thousands of ads, not a browser.</summary><p>The same score runs as a robot on Apify, for US$0.01 per offer: <a href="https://apify.com/matrix.nero/winning-offer-finder">Winning Offer Finder on Apify</a>.</p></details></div></section>
+<section class="end"><div class="w"><h2>Open the Ad Library with a score on every ad</h2><div class="cta"><a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/ifpmlfjelomgeepjbgfidfkiecmpanch" data-cta>Add to Edge, it’s free</a><p class="hint" data-hint>The free plan has no time limit and no account.</p></div></div></section>
+<footer><div class="w"><p>Not affiliated with Meta or Microsoft. The ads, brands and numbers in the demo are made up.</p><nav><a href="privacy.html">Privacy policy</a><a href="https://github.com/Nazevoip/winning-offer-finder/issues">Support</a><a href="https://indiospark.gumroad.com/l/winning-offer-finder">Pro on Gumroad</a></nav></div></footer>
+<script>const D={"store": "https://microsoftedge.microsoft.com/addons/detail/ifpmlfjelomgeepjbgfidfkiecmpanch", "ring": "RUNNING {d} DAYS  ·  {a} ADS  ·  ", "v": {"validated": "Validated", "promising": "Promising", "testing": "Testing", "weak": "Weak"}, "url": "https://nazevoip.github.io/winning-offer-finder/", "title": "Winning Offer Finder: Meta Ad Library extension that scores ads", "copied": "Link copied", "cta_win": "Open in Microsoft Edge", "cta_mac": "See it in the Edge store", "cta_cel": "Send to my computer", "dica_win": "The extension runs in Microsoft Edge, which comes with Windows.", "dica_mac": "The extension runs in Microsoft Edge on a computer. Edge is free on Mac and Linux too.", "dica_cel": "The extension runs in Microsoft Edge on a computer."};
+(() => {
+  const $ = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
+  // Which button makes sense on this device.
+  const ua = navigator.userAgent, edge = /\bEdg\//.test(ua), phone = /Android|iPhone|iPad|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), win = /Windows NT/.test(ua);
+  const kind = phone ? 'cel' : edge ? '' : win ? 'win' : 'mac';
+  if (kind) {
+    all('[data-hint]').forEach((x) => { x.textContent = D['dica_' + kind]; });
+    all('[data-cta]').forEach((a) => {
+      a.textContent = D['cta_' + kind];
+      if (kind === 'win') a.href = 'microsoft-edge:' + D.store;
+      if (kind === 'cel') { a.href = 'mailto:?subject=' + encodeURIComponent(D.title) + '&body=' + encodeURIComponent(D.url); a.addEventListener('click', (e) => { if (navigator.share) { e.preventDefault(); navigator.share({ title: D.title, url: D.url }).catch(() => {}); } }); }
+    });
+  }
+  // The demo: switch the plan, start over.
+  const f = $('.window iframe'), b = all('.plan button'), pick = (pro) => b.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.pro === '1') === pro)));
+  b.forEach((x) => x.addEventListener('click', () => { const pro = x.dataset.pro === '1'; pick(pro); f.contentWindow.postMessage({ demoPro: pro }, location.origin); }));
+  $('.again').addEventListener('click', () => { pick(false); f.contentWindow.location.reload(); });
+  // The score: same points as scoreOffer() in the extension.
+  const RULES = [[35, [[0, 0], [3, .1], [7, .3], [14, .5], [30, .75], [60, .95], [90, 1]]], [30, [[0, 0], [1, .1], [3, .4], [5, .6], [10, .85], [20, 1]]], [15, [[1, 0], [2, .55], [3, .75], [5, .9], [8, 1]]], [10, [[0, 0], [1, .5], [3, .8], [5, 1]]]];
+  const curve = (x, p) => { if (x <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) { const [a, c] = p[i - 1], [d, e] = p[i]; if (x <= d) return c + (e - c) * (x - a) / (d - a); } return p[p.length - 1][1]; };
+  const score = (v) => { let t = 0, s = 0; RULES.forEach(([w, p], i) => { t += w; s += w * curve(v[i], p); }); return Math.round(s / t * 100); };
+  const verdict = (n, d) => (n >= 70 ? (d >= 30 ? 'validated' : 'promising') : n >= 50 ? 'promising' : n >= 25 ? 'testing' : 'weak');
+  window.WOF_SCORE = { score, verdict };
+  const r = [0, 1, 2, 3].map((i) => $('#r' + i)), seal = $('#cs');
+  const draw = (e) => {
+    if (+r[3].value > +r[1].value) { if (e && e.target === r[3]) r[1].value = r[3].value; else r[3].value = r[1].value; }      // new ads are part of the active ads
+    const v = r.map((x) => +x.value), n = score(v), k = verdict(n, v[0]);
+    r.forEach((x) => { x.previousElementSibling.textContent = x.value; x.style.setProperty('--p', (x.value - x.min) / (x.max - x.min)); });
+    seal.querySelector('.stamp').className = 'stamp s-' + k; seal.querySelector('.stamp b').textContent = n; $('#vd').textContent = D.v[k];
+    seal.querySelectorAll('textPath').forEach((t) => { t.textContent = D.ring.replace('{d}', v[0]).replace('{a}', v[1]); });
+  };
+  r.forEach((x) => x.addEventListener('input', draw)); draw();
+})();
+</script></body></html>
